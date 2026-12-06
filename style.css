@@ -1,3 +1,8 @@
+/* Dark Mode Base & Native Controls */
+:root {
+  color-scheme: dark;
+}
+
 /* Base Typography */
 body {
   font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -17,14 +22,14 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 input[type="color"]::-webkit-color-swatch {
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 0.5rem;
 }
 
-/* Dotted Grid Pattern Background */
+/* Dotted Grid Pattern Background (Dark Mode) */
 .bg-grid-pattern {
-  background-color: #f8fafc;
-  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-color: #0b1120;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -42,17 +47,17 @@ input[type="color"]::-webkit-color-swatch {
 }
 
 .link-list-scroll::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0f172a;
   border-radius: 9999px;
 }
 
 .link-list-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #334155;
   border-radius: 9999px;
 }
 
 .link-list-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #475569;
 }
 
 /* Link Item Card Subtle Entrance */
@@ -61,6 +66,6 @@ input[type="color"]::-webkit-color-swatch {
 }
 
 .link-item:hover {
-  border-color: #c7d2fe;
-  background-color: #f8fafc;
+  border-color: rgba(129, 140, 248, 0.45);
+  background-color: rgba(30, 41, 59, 0.75);
 }

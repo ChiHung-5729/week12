@@ -157,15 +157,15 @@ function formatTimestamp(item) {
 function setDbStatus(status, count = 0) {
   if (status === "connected") {
     dbStatusBadge.className =
-      "text-[11px] bg-emerald-50 text-emerald-600 font-medium px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1.5";
-    dbStatusBadge.innerHTML = `<span class="status-dot bg-emerald-500"></span>已同步 (${count} 筆)`;
+      "text-[11px] bg-emerald-500/15 text-emerald-300 font-medium px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1.5";
+    dbStatusBadge.innerHTML = `<span class="status-dot bg-emerald-400"></span>已同步 (${count} 筆)`;
   } else if (status === "error") {
     dbStatusBadge.className =
-      "text-[11px] bg-rose-50 text-rose-600 font-medium px-2.5 py-0.5 rounded-full border border-rose-200 flex items-center gap-1.5";
-    dbStatusBadge.innerHTML = `<span class="status-dot bg-rose-500"></span>連線失敗`;
+      "text-[11px] bg-rose-500/15 text-rose-300 font-medium px-2.5 py-0.5 rounded-full border border-rose-500/30 flex items-center gap-1.5";
+    dbStatusBadge.innerHTML = `<span class="status-dot bg-rose-400"></span>連線失敗`;
   } else {
     dbStatusBadge.className =
-      "text-[11px] bg-slate-100 text-slate-500 font-medium px-2.5 py-0.5 rounded-full border border-slate-200 flex items-center gap-1.5";
+      "text-[11px] bg-slate-800 text-slate-400 font-medium px-2.5 py-0.5 rounded-full border border-slate-700 flex items-center gap-1.5";
     dbStatusBadge.innerHTML = `<span class="status-dot bg-slate-400"></span>連線中...`;
   }
 }
@@ -231,8 +231,8 @@ function renderLinkHistory(data) {
   if (!data || Object.keys(data).length === 0) {
     setDbStatus("connected", 0);
     linkListContainer.innerHTML = `
-      <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/50 text-xs text-slate-400">
-        <i class="fa-regular fa-folder-open text-2xl text-slate-300 mb-2 block"></i>
+      <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-800 bg-slate-950/50 text-xs text-slate-400">
+        <i class="fa-regular fa-folder-open text-2xl text-slate-600 mb-2 block"></i>
         目前尚無已儲存的網址，請在上方輸入後點擊「儲存網址至資料庫」。
       </div>
     `;
@@ -254,7 +254,7 @@ function renderLinkHistory(data) {
 
   if (entries.length === 0) {
     linkListContainer.innerHTML = `
-      <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/50 text-xs text-slate-400">
+      <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-800 bg-slate-950/50 text-xs text-slate-400">
         目前尚無有效網址紀錄。
       </div>
     `;
@@ -264,14 +264,14 @@ function renderLinkHistory(data) {
   entries.forEach((item) => {
     const row = document.createElement("div");
     row.className =
-      "link-item flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200/70 bg-white";
+      "link-item flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-800 bg-slate-950/60";
 
     // Left: URL text & timestamp
     const infoDiv = document.createElement("div");
     infoDiv.className = "min-w-0 flex-1";
 
     const urlText = document.createElement("p");
-    urlText.className = "text-xs font-medium text-slate-700 truncate";
+    urlText.className = "text-xs font-medium text-slate-200 truncate";
     urlText.title = item.url;
     urlText.textContent = item.url;
 
@@ -290,7 +290,7 @@ function renderLinkHistory(data) {
     const loadBtn = document.createElement("button");
     loadBtn.type = "button";
     loadBtn.className =
-      "px-2.5 py-1.5 text-[11px] font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg transition-colors flex items-center gap-1";
+      "px-2.5 py-1.5 text-[11px] font-medium bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/25 rounded-lg transition-colors flex items-center gap-1";
     loadBtn.title = "套用並重新生成 QR Code";
     loadBtn.innerHTML = `<i class="fa-solid fa-qrcode"></i><span>套用</span>`;
     loadBtn.addEventListener("click", () => {
@@ -309,7 +309,7 @@ function renderLinkHistory(data) {
       openLink.target = "_blank";
       openLink.rel = "noopener noreferrer";
       openLink.className =
-        "p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-slate-100 rounded-lg transition-colors text-xs";
+        "p-1.5 text-slate-400 hover:text-indigo-300 hover:bg-slate-800 rounded-lg transition-colors text-xs";
       openLink.title = "在新分頁開啟網址";
       openLink.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square"></i>`;
       actionsDiv.appendChild(openLink);
@@ -319,7 +319,7 @@ function renderLinkHistory(data) {
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className =
-      "p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-colors text-xs";
+      "p-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 rounded-lg transition-colors text-xs";
     delBtn.title = "刪除此筆紀錄";
     delBtn.innerHTML = `<i class="fa-solid fa-trash-can"></i>`;
     delBtn.addEventListener("click", () => {
@@ -338,7 +338,7 @@ function initDatabaseListener() {
   if (!db || !linksRef) {
     setDbStatus("error");
     linkListContainer.innerHTML = `
-      <div class="text-center py-6 px-4 rounded-xl border border-rose-100 bg-rose-50/60 text-xs text-rose-600">
+      <div class="text-center py-6 px-4 rounded-xl border border-rose-500/30 bg-rose-950/40 text-xs text-rose-300">
         <i class="fa-solid fa-triangle-exclamation text-lg mb-1.5 block"></i>
         尚未載入 Firebase 設定，請確認 config.js 或環境變數是否已正確設定。
       </div>
@@ -355,7 +355,7 @@ function initDatabaseListener() {
       console.error("Firebase Realtime Database read error:", error);
       setDbStatus("error");
       linkListContainer.innerHTML = `
-        <div class="text-center py-6 px-4 rounded-xl border border-rose-100 bg-rose-50/60 text-xs text-rose-600">
+        <div class="text-center py-6 px-4 rounded-xl border border-rose-500/30 bg-rose-950/40 text-xs text-rose-300">
           <i class="fa-solid fa-triangle-exclamation text-lg mb-1.5 block"></i>
           無法讀取雲端資料庫，請確認網路連線與 Firebase 資料庫讀寫規則。
         </div>
