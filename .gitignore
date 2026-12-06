@@ -1,0 +1,15 @@
+# Sensitive configuration & environment variables
+config.js
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
+# Dependencies
+node_modules/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
